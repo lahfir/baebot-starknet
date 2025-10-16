@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top Engaged Users</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 800px;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      .container {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+      .header {
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        padding: 25px 30px;
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid #334155;
+      }
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 25px;
+      }
+      .logo {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        border: 3px solid #38bdf8;
+        object-fit: cover;
+      }
+      .title {
+        font-size: 32px;
+        font-weight: 800;
+        color: white;
+        letter-spacing: -0.5px;
+        flex-grow: 1;
+        text-align: center;
+        margin-right: 75px;
+      }
+      .leaderboard {
+        background-color: #0f172a;
+      }
+      .user-row {
+        display: flex;
+        align-items: center;
+        padding: 18px 30px;
+        border-bottom: 1px solid #334155;
+        transition: background-color 0.2s ease;
+      }
+      .user-row:nth-child(odd) {
+        background-color: #1e293b;
+      }
+      .user-row:last-child {
+        border-bottom: none;
+      }
+      .position {
+        font-size: 28px;
+        font-weight: 800;
+        color: #38bdf8;
+        width: 50px;
+        text-align: center;
+        margin-right: 20px;
+      }
+      .avatar-container {
+        margin-right: 25px;
+      }
+      .avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #334155;
+      }
+      .user-info {
+        flex-grow: 1;
+      }
+      .name {
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 6px;
+      }
+      .points {
+        font-size: 16px;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+      }
+      .points:before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: #38bdf8;
+        border-radius: 50%;
+        margin-right: 8px;
+      }
+
+      /* Special styling for top positions */
+      .top-3 .position {
+        color: #fbbf24;
+      }
+      .top-3 .avatar {
+        border-color: #fbbf24;
+      }
+      .top-1 .position {
+        color: #f43f5e;
+      }
+      .top-1 .avatar {
+        border-color: #f43f5e;
+        box-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo-container">
+          <img src="{{ logo_url }}" alt="Logo" class="logo" />
+        </div>
+        <h1 class="title">Top Engaged Users</h1>
+      </div>
+      <div class="leaderboard">
+        {% for user in users %}
+        <div
+          class="user-row {% if user.position <= 3 %}top-3{% endif %} {% if user.position == 1 %}top-1{% endif %}"
+        >
+          <div class="position">#{{ user.position }}</div>
+          <div class="avatar-container">
+            <img
+              src="{{ user.profile_pic_url }}"
+              alt="{{ user.name }}"
+              class="avatar"
+            />
+          </div>
+          <div class="user-info">
+            <div class="name">{{ user.name }}</div>
+            <div class="points">{{ user.engagement_count }} points</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
